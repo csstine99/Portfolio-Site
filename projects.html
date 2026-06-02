@@ -132,6 +132,11 @@
             ]
         }
 
+        Object.values(categoryImages).flat().forEach(src => {
+            const img = new Image();
+            img.src = src;
+        });
+
         function setupTileSlideshow(tileId, images) {
             const tile = document.getElementById(tileId);
             const imageElements = tile.querySelectorAll(".tile-image");
@@ -146,6 +151,8 @@
 
                 const advance = () => {
                     const nextIndex = (index+1)%images.length;
+
+                    back.src = images[nextIndex];
 
                     front.classList.remove("active");
                     back.classList.add("active");
@@ -164,10 +171,10 @@
                 clearInterval(slideshow);
                 slideshow = null;
                 index = 0;
-                back.src = images[0];
-                front.classList.remove("active");
-                back.classList.add("active");
-                [front, back] = [back, front];
+                front.src = images[0];
+                front.classList.add("active");
+                back.classList.remove("active");
+                back.src = images[1%images.length];
             });
         }
 
