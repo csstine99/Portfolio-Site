@@ -161,12 +161,10 @@
 
                     [front, back] = [back, front];
                     index = nextIndex;
-
-                    back.src = images[nextIndex];
                 };
 
                 advance();
-                slideshow = setInterval(advance, 1500);
+                slideshow = setInterval(advance, 2500);
             });
 
             tile.addEventListener("mouseleave", () => {
