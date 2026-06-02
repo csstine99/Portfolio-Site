@@ -146,6 +146,8 @@
             let index = 0;
             let slideshow = null;
 
+            back.src = images[1%images.length];
+
             tile.addEventListener("mouseenter", () => {
                 if(slideshow) return;
 
